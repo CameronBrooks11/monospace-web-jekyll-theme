@@ -4,12 +4,7 @@
     "dependencies": {
         "monospace-web-theme": "^1.1.4"
     },
-    "devDependencies": {
-        "mkdirp": "^3.0.1",
-        "copyfiles": "^2.4.1"
-    },
     "scripts": {
-        "prevendor": "mkdirp assets/css assets/js",
-        "vendor": "copyfiles -u 3 \"node_modules/monospace-web-theme/dist/*.min.css\" assets/css && copyfiles -u 3 \"node_modules/monospace-web-theme/dist/*.min.js\" assets/js"
+        "vendor": "node -e \"const fs=require('fs');const src='node_modules/monospace-web-theme/dist';for(const [ext,dir] of [['.min.css','assets/css'],['.min.js','assets/js']]){fs.mkdirSync(dir,{recursive:true});for(const f of fs.readdirSync(src))if(f.endsWith(ext))fs.copyFileSync(src+'/'+f,dir+'/'+f)}\""
     }
 }
